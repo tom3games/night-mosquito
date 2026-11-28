@@ -122,3 +122,9 @@ html[lang=en] #title h1{font-size:clamp(38px,11vw,50px)}
 }
 /* X のアプリの中で背の低い画面: 下の操作が2段になる分、報告書を小さくする */
 @media (max-height:680px){html.inapp-x #report{width:min(calc(100vw - 16px),calc((100svh - 170px - var(--inapp-bot,0px)) * .7258))}}
+
+/* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。手配書（高さに合わせて大きさが決まる）を広告の分だけ小さくする */
+html.tm-adlift #report{width:min(calc(100vw - 16px),calc((100svh - 118px - 185px - var(--inapp-bot,0px)) * .7258))}
+html.tm-adlift #result{padding-top:4px}
+html.tm-adlift #result{padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 8px)}
+html.tm-adlift .result-actions{margin-bottom:0;padding-bottom:8px}
