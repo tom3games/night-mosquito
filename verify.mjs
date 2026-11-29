@@ -258,7 +258,8 @@ await t('下の記録より短ければ新記録にならない', async () => {
   const r = await p.evaluate(() => { const b = nm.best; nm.start(141, { tut: false, cat: false, pig: false, neighbor: false }); nm.dbg.pause(true); nm.dbg.input(() => ({ sx: 0, sy: 0, v: 0 })); let n = 0; while (nm.mode === 'play' && n < 2000) { nm.dbg.step(1); n++ } return { record: nm.W.result.record, sec: nm.W.result.sec, b, after: nm.best } })
   expect(r.record === false && r.after === r.b, r); return true
 })
-await t('画像を保存できる（PNG の data URL）', async () => {
+await t('手配書が PNG にできる・保存ボタンは無く家ボタンでタイトルへ', async () => {
+  const ui = await p.evaluate(() => ({ save: !!document.getElementById('btnSave'), home: !!document.querySelector('#btnTitle svg') })); expect(!ui.save && ui.home, ui)
   const r = await p.evaluate(() => document.getElementById('report').toDataURL('image/png').length); expect(r > 50000, r); return r
 })
 await t('もう一回で状態が戻る（やられた絵・文字・煙が残らない）', async () => {
