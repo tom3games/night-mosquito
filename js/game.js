@@ -767,6 +767,7 @@ setTimeout(() => { const b = $('boot'); if (b && !window.__nmReady) b.classList.
 requestAnimationFrame(frame)
 
 // ---------------------------------------------------------------- 検証用の窓口
+{ const setIh = () => document.documentElement.style.setProperty('--ih', innerHeight + 'px'); setIh(); addEventListener('resize', setIh) }
 window.nm = {
   start, toTitle, get W() { return W }, M, people: () => people, threats, FOG_T, FOG_DUR, ROOM, setMosFrame,
   get mode() { return mode }, get camYaw() { return camYaw }, get best() { return best }, get paused() { return paused }, get stick() { return stick },

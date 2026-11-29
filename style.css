@@ -109,7 +109,7 @@ html[lang=en] #title h1{font-size:clamp(38px,11vw,50px)}
 
 /* ---------- 結果: 手配書を壁に貼る */
 #result{background:linear-gradient(90deg,#c47a2a 0 7px,#1b1612 7px 10px,transparent 10px calc(100% - 10px),#1b1612 calc(100% - 10px) calc(100% - 7px),#c47a2a calc(100% - 7px)) #fbefcf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 8px max(4px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
-#report{width:min(calc(100vw - 16px),calc((100svh - 118px - var(--inapp-bot,0px)) * .7258));height:auto;aspect-ratio:900/1240;margin-top:auto;transform:rotate(-.7deg);filter:drop-shadow(0 4px 0 rgba(27,22,18,.5));animation:paper .42s cubic-bezier(.2,.8,.3,1) both}
+#report{width:min(calc(100vw - 16px),calc((var(--ih,100svh) - 118px - var(--inapp-bot,0px)) * .7258));height:auto;aspect-ratio:900/1240;margin-top:auto;transform:rotate(-.7deg);filter:drop-shadow(0 4px 0 rgba(27,22,18,.5));animation:paper .42s cubic-bezier(.2,.8,.3,1) both}
 #report.slam{animation:slam .3s ease-out}
 @keyframes paper{from{transform:translateY(-110%) rotate(-5deg)}}
 @keyframes slam{0%{transform:rotate(-.7deg) scale(1)}30%{transform:rotate(.6deg) scale(.975)}100%{transform:rotate(-.7deg) scale(1)}}
@@ -123,13 +123,13 @@ html[lang=en] #title h1{font-size:clamp(38px,11vw,50px)}
   .sub{font-size:14px;margin:8px 0 8px}
   .go{font-size:23px;padding:8px 28px 10px}
   .go.small{font-size:19px;padding:6px 22px 8px}
-  #report{width:min(calc(100vw - 16px),calc((100svh - 122px) * .7258))}
+  #report{width:min(calc(100vw - 16px),calc((var(--ih,100svh) - 122px) * .7258))}
 }
 /* X のアプリの中で背の低い画面: 下の操作が2段になる分、報告書を小さくする */
-@media (max-height:680px){html.inapp-x #report{width:min(calc(100vw - 16px),calc((100svh - 170px - var(--inapp-bot,0px)) * .7258))}}
+@media (max-height:680px){html.inapp-x #report{width:min(calc(100vw - 16px),calc((var(--ih,100svh) - 170px - var(--inapp-bot,0px)) * .7258))}}
 
 /* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。手配書（高さに合わせて大きさが決まる）を広告の分だけ小さくする */
-html.tm-adlift #report{width:min(calc(100vw - 16px),calc((100svh - 118px - 215px - var(--inapp-bot,0px)) * .7258))}
+html.tm-adlift #report{width:min(calc(100vw - 16px),calc((var(--ih,100svh) - 118px - 215px - var(--inapp-bot,0px)) * .7258))}
 html.tm-adlift #result{padding-top:4px}
 html.tm-adlift #result{padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 8px)}
 html.tm-adlift .result-actions{margin-bottom:0;padding-bottom:8px}
