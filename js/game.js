@@ -206,6 +206,7 @@ function show(id) { for (const s of ['title', 'how', 'result', 'pause']) $(s).cl
 function applyLang() {
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
+  $('btnHow').setAttribute('aria-label', T().howBtn)
   $('btnTitle').setAttribute('aria-label', T().toTitle); $('btnPost').setAttribute('aria-label', T().post)
   $('howList').innerHTML = T().how.map(s => `<li>${s}</li>`).join('')
   $('howWho').innerHTML = T().who.map(([id, n, w]) => `<figure><img src="img/${id}_wind.webp?v=4" alt=""><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')
