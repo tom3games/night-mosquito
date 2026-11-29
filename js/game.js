@@ -206,6 +206,7 @@ function show(id) { for (const s of ['title', 'how', 'result', 'pause']) $(s).cl
 function applyLang() {
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
+  $('btnTitle').setAttribute('aria-label', T().toTitle)
   $('howList').innerHTML = T().how.map(s => `<li>${s}</li>`).join('')
   $('howWho').innerHTML = T().who.map(([id, n, w]) => `<figure><img src="img/${id}_wind.webp?v=4" alt=""><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')
   $('howKeys').innerHTML = T().keysTouch.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
@@ -223,7 +224,6 @@ $('btnTitle').onclick = () => toTitle()
 $('btnPause').onclick = () => setPause(true)
 $('btnResume').onclick = () => setPause(false)
 $('btnQuit').onclick = () => { setPause(false); toTitle() }
-$('btnSave').onclick = () => { const a = document.createElement('a'); a.download = 'mosquito-wanted.png'; a.href = $('report').toDataURL('image/png'); a.click() }
 
 function setPause(on) { if (mode !== 'play') return; paused = on; $('pause').classList.toggle('hidden', !on); if (!on) { lastT = performance.now(); simAcc = 0 } }
 function toTitle() {

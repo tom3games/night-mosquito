@@ -75,6 +75,8 @@ html[lang=en] #title h1{font-size:clamp(38px,11vw,50px)}
 .clock b{font-family:"Potta One",sans-serif;font-weight:400;font-size:32px;color:#fffbe9;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
 .clock small{font-size:11.5px;font-weight:700;color:var(--ink);text-shadow:0 0 4px #fff6dc,0 0 4px #fff6dc;margin-top:2px;min-height:12px}
 .corner{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:46px;height:46px;display:grid;place-items:center}
+.home{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;background:rgba(255,246,220,.9);border:2px solid var(--ink);border-radius:50%;z-index:3}
+.home svg{width:22px;height:22px;fill:var(--ink)}
 .corner svg{width:24px;height:24px;fill:var(--ink);filter:drop-shadow(0 0 2px #fff6dc)}
 .tip{position:absolute;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 62px));transform:translateX(-50%);font-family:"Klee One",sans-serif;font-weight:600;font-size:18px;color:var(--ink);background:#fff6dc;border:2.5px solid var(--ink);padding:4px 12px 5px;white-space:nowrap}
 .near{position:absolute;left:50%;top:42%;font-family:"Potta One",sans-serif;font-size:34px;color:#ffe25a;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:translate(-50%,-50%) rotate(-7deg);animation:near .5s ease-out both}
@@ -124,7 +126,7 @@ html[lang=en] #title h1{font-size:clamp(38px,11vw,50px)}
 @media (max-height:680px){html.inapp-x #report{width:min(calc(100vw - 16px),calc((100svh - 170px - var(--inapp-bot,0px)) * .7258))}}
 
 /* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。手配書（高さに合わせて大きさが決まる）を広告の分だけ小さくする */
-html.tm-adlift #report{width:min(calc(100vw - 16px),calc((100svh - 118px - 185px - var(--inapp-bot,0px)) * .7258))}
+html.tm-adlift #report{width:min(calc(100vw - 16px),calc((100svh - 118px - 215px - var(--inapp-bot,0px)) * .7258))}
 html.tm-adlift #result{padding-top:4px}
 html.tm-adlift #result{padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 8px)}
 html.tm-adlift .result-actions{margin-bottom:0;padding-bottom:8px}

@@ -1,0 +1,617 @@
+{
+ "seed": 7,
+ "cuts": [
+  [
+   0,
+   9,
+   1,
+   "pro"
+  ],
+  [
+   9,
+   44,
+   4,
+   "pro"
+  ],
+  [
+   44,
+   "end",
+   1,
+   "pro"
+  ]
+ ],
+ "segs": [
+  [
+   0,
+   9,
+   1,
+   0,
+   9.033333333333333
+  ],
+  [
+   9,
+   44,
+   4,
+   9.033333333333333,
+   17.9
+  ],
+  [
+   44,
+   "end",
+   1,
+   17.9,
+   33.86666666666667
+  ]
+ ],
+ "info": {
+  "sec": 36.07,
+  "MB": 38.3,
+  "streams": [
+   "video:h264 1080x1920 yuv420p 30/1",
+   "audio:aac"
+  ],
+  "lufs": -16.8,
+  "peak": -1.6
+ },
+ "notes": [
+  [
+   "who ",
+   0,
+   0
+  ],
+  [
+   "near 0",
+   0,
+   0
+  ],
+  [
+   "who dad/wake/",
+   0.03,
+   0.02
+  ],
+  [
+   "who dad/chase/",
+   0.83,
+   0.82
+  ],
+  [
+   "who dad/act/wind",
+   2.43,
+   2.43
+  ],
+  [
+   "who dad/act/strike",
+   3.37,
+   3.37
+  ],
+  [
+   "who dad/chase/",
+   3.9,
+   3.88
+  ],
+  [
+   "who dad/act/wind",
+   5.57,
+   5.55
+  ],
+  [
+   "who dad/act/strike",
+   6.5,
+   6.48
+  ],
+  [
+   "who dad/chase/",
+   7,
+   6.98
+  ],
+  [
+   "who dad/act/wind",
+   9.03,
+   9.1
+  ],
+  [
+   "who dad/act/strike",
+   9.27,
+   10.03
+  ],
+  [
+   "near 1",
+   9.27,
+   10.03
+  ],
+  [
+   "who dad/chase/",
+   9.43,
+   10.57
+  ],
+  [
+   "who dad/chase/ mom/wake/",
+   9.77,
+   12
+  ],
+  [
+   "who dad/act/wind mom/wake/",
+   9.9,
+   12.5
+  ],
+  [
+   "who dad/act/wind mom/chase/",
+   9.97,
+   12.8
+  ],
+  [
+   "who dad/act/strike mom/chase/",
+   10.13,
+   13.43
+  ],
+  [
+   "near 2",
+   10.13,
+   13.43
+  ],
+  [
+   "who dad/chase/ mom/chase/",
+   10.27,
+   13.93
+  ],
+  [
+   "who dad/chase/ mom/act/wind",
+   10.37,
+   14.33
+  ],
+  [
+   "who dad/chase/ mom/act/fire",
+   10.6,
+   15.23
+  ],
+  [
+   "who dad/act/wind mom/act/fire",
+   10.83,
+   16.17
+  ],
+  [
+   "who dad/act/wind mom/chase/",
+   10.9,
+   16.43
+  ],
+  [
+   "who dad/act/strike mom/chase/",
+   11.07,
+   17.07
+  ],
+  [
+   "near 3",
+   11.07,
+   17.07
+  ],
+  [
+   "who dad/chase/ mom/chase/",
+   11.2,
+   17.6
+  ],
+  [
+   "who dad/chase/ mom/act/wind",
+   11.3,
+   17.93
+  ],
+  [
+   "who dad/chase/ mom/act/fire",
+   11.53,
+   18.85
+  ],
+  [
+   "who dad/chase/ mom/chase/",
+   11.83,
+   20.05
+  ],
+  [
+   "who dad/chase/ mom/act/wind",
+   12.2,
+   21.52
+  ],
+  [
+   "who dad/chase/ mom/act/fire",
+   12.43,
+   22.42
+  ],
+  [
+   "who dad/chase/ mom/chase/",
+   12.73,
+   23.65
+  ],
+  [
+   "who dad/chase/ mom/act/wind",
+   13.1,
+   25.08
+  ],
+  [
+   "who dad/chase/ mom/act/fire",
+   13.3,
+   25.95
+  ],
+  [
+   "who dad/chase/ mom/chase/",
+   13.63,
+   27.22
+  ],
+  [
+   "who dad/chase/ mom/act/wind",
+   13.97,
+   28.58
+  ],
+  [
+   "who dad/chase/ mom/act/fire",
+   14.17,
+   29.45
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/wake/",
+   14.33,
+   30.02
+  ],
+  [
+   "who dad/act/wind mom/act/fire kid/wake/",
+   14.37,
+   30.18
+  ],
+  [
+   "who dad/act/wind mom/act/fire kid/wake/ cat/wake/",
+   14.43,
+   30.45
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/wake/ cat/wake/",
+   14.5,
+   30.72
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/wake/",
+   14.53,
+   30.82
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/wake/",
+   14.57,
+   31.02
+  ],
+  [
+   "near 4",
+   14.57,
+   31.02
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/",
+   14.63,
+   31.22
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/chase/",
+   14.73,
+   31.55
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/wind",
+   14.83,
+   31.98
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/air",
+   15.03,
+   32.75
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/fall",
+   15.17,
+   33.28
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/act/fall",
+   15.2,
+   33.52
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/",
+   15.37,
+   34.12
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/chase/",
+   15.43,
+   34.35
+  ],
+  [
+   "who dad/act/wind mom/act/fire kid/chase/ cat/chase/",
+   15.6,
+   35.02
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/chase/",
+   15.77,
+   35.68
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/",
+   15.8,
+   35.85
+  ],
+  [
+   "near 5",
+   15.8,
+   35.85
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/chase/",
+   15.93,
+   36.38
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/act/wind cat/chase/",
+   15.97,
+   36.52
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/act/sweep cat/chase/",
+   16.2,
+   37.45
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/act/after cat/chase/",
+   16.3,
+   37.75
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/act/after cat/chase/",
+   16.33,
+   38
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/",
+   16.37,
+   38.03
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/chase/",
+   16.53,
+   38.8
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/act/wind",
+   16.7,
+   39.4
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/wind",
+   16.87,
+   40.13
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/air",
+   16.9,
+   40.17
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/fall",
+   17,
+   40.67
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/act/fall",
+   17.07,
+   40.83
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/chase/",
+   17.23,
+   41.5
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/",
+   17.27,
+   41.63
+  ],
+  [
+   "near 6",
+   17.27,
+   41.63
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/chase/",
+   17.4,
+   42.17
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/",
+   17.43,
+   42.23
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/chase/",
+   17.63,
+   43.03
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/act/wind",
+   17.77,
+   43.6
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/act/air",
+   18.2,
+   44.33
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/air",
+   18.27,
+   44.4
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/fall",
+   18.73,
+   44.87
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/act/fall",
+   18.83,
+   44.97
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/chase/",
+   19.57,
+   45.7
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/",
+   19.63,
+   45.77
+  ],
+  [
+   "near 7",
+   19.63,
+   45.77
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/chase/",
+   20.2,
+   46.27
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/",
+   20.23,
+   46.3
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/chase/",
+   21.03,
+   47.1
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/act/wind",
+   21.53,
+   47.6
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/act/air",
+   22.27,
+   48.33
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/air",
+   22.4,
+   48.47
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/fall",
+   22.8,
+   48.87
+  ],
+  [
+   "near 8",
+   22.8,
+   48.87
+  ],
+  [
+   "who dad/act/wind mom/chase/ kid/chase/ cat/act/fall",
+   22.9,
+   48.9
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/act/fall",
+   23.7,
+   49.7
+  ],
+  [
+   "near 9",
+   23.7,
+   49.7
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/",
+   23.8,
+   49.73
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/ gramps/wake/",
+   24.1,
+   50.03
+  ],
+  [
+   "who dad/act/strike mom/act/wind kid/chase/ cat/chase/ gramps/wake/",
+   24.23,
+   50.17
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/ gramps/wake/",
+   24.27,
+   50.2
+  ],
+  [
+   "who dad/chase/ mom/act/wind kid/chase/ cat/chase/ gramps/chase/",
+   24.87,
+   50.8
+  ],
+  [
+   "who dad/chase/ mom/act/fire kid/chase/ cat/chase/ gramps/chase/",
+   25.03,
+   50.97
+  ],
+  [
+   "who dad/act/wind mom/act/fire kid/chase/ cat/chase/ gramps/chase/",
+   25.5,
+   51.43
+  ],
+  [
+   "who dad/act/strike mom/act/fire kid/chase/ cat/chase/ gramps/chase/",
+   26.27,
+   52.2
+  ],
+  [
+   "near 10",
+   26.27,
+   52.2
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/chase/ gramps/chase/",
+   26.5,
+   52.37
+  ],
+  [
+   "who dad/act/strike mom/chase/ kid/chase/ cat/act/wind gramps/chase/",
+   26.8,
+   52.67
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/wind gramps/chase/",
+   26.87,
+   52.73
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/air gramps/chase/",
+   27.5,
+   53.37
+  ],
+  [
+   "death cat by cat",
+   27.8,
+   53.65
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/act/fall gramps/chase/",
+   28.2,
+   53.65
+  ],
+  [
+   "who dad/chase/ mom/chase/ kid/chase/ cat/chase/ gramps/chase/",
+   29.03,
+   53.65
+  ]
+ ],
+ "errs": [],
+ "frames": "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236",
+ "stills": [
+  "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236/still-0-0.5s.jpg",
+  "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236/still-1-4.5s.jpg",
+  "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236/still-2-13.5s.jpg",
+  "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236/still-3-25.9s.jpg",
+  "/var/folders/5r/_88k6vl53rvcxfpx5pktn8mr0000gn/T/night-mosquito-frames-1794908216236/still-4-35.5s.jpg"
+ ]
+}
