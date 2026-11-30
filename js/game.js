@@ -207,7 +207,7 @@ function applyLang() {
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
   $('btnHow').setAttribute('aria-label', T().howBtn)
-  $('btnTitle').setAttribute('aria-label', T().toTitle); $('btnPost').setAttribute('aria-label', T().post)
+  $('btnPost').setAttribute('aria-label', T().post)
   $('howList').innerHTML = T().how.map(s => `<li>${s}</li>`).join('')
   $('howWho').innerHTML = T().who.map(([id, n, w]) => `<figure><img src="img/${id}_wind.webp?v=4" alt=""><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')
   $('howKeys').innerHTML = T().keysTouch.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
@@ -221,7 +221,6 @@ $('btnHow').onclick = () => { audioOn(); show('how') }
 $('btnOk').onclick = () => show('title')
 $('btnStart').onclick = () => start()
 $('btnAgain').onclick = () => start()
-$('btnTitle').onclick = () => toTitle()
 $('btnPause').onclick = () => setPause(true)
 $('btnResume').onclick = () => setPause(false)
 $('btnQuit').onclick = () => { setPause(false); toTitle() }
