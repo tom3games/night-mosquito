@@ -13,8 +13,22 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const lerp = (a, b, k) => a + (b - a) * k
 const fmt = s => s.toFixed(1)
 
-let lang = /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en'
-try { const l = localStorage.getItem('nm_lang'); if (l) lang = l } catch (e) {}
+// 言語: ?lang=ko などで固定して開ける。無ければ保存値、無ければ端末の言語（2026-12-02 韓国語版）
+const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한국' }
+let lang = (n => /^ja/.test(n) ? 'ja' : /^ko/.test(n) ? 'ko' : 'en')(navigator.language || 'ja')
+try { const l = localStorage.getItem('nm_lang'); if (LANGS.includes(l)) lang = l } catch (e) {}
+{ const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (LANGS.includes(q)) lang = q }
+// 言語: ボタンで3つの一覧を開いて選ぶ。外を押すと閉じ、その1回は下に通さない（2026-12-02）
+const LANG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;flex:none;vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+function langMenu(open) { const m = document.getElementById('langMenu'), b = document.getElementById('btnLang'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return; const r = b.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth; let top = r.bottom + 6; if (top + mh > innerHeight - 4) top = Math.max(4, r.top - mh - 6); m.style.top = Math.round(top) + 'px'; if (r.right - mw < 4) { m.style.left = Math.round(Math.max(4, r.left)) + 'px'; m.style.right = 'auto' } else { m.style.right = Math.max(4, Math.round(innerWidth - r.right)) + 'px'; m.style.left = 'auto' } }
+function langButton() { document.getElementById('btnLang').innerHTML = LANG_ICON + LANG_LABEL[lang]; document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === lang))) }
+function bindLangMenu(pick) {
+  document.getElementById('btnLang').addEventListener('click', e => { e.stopPropagation(); langMenu(document.getElementById('langMenu').hidden) })
+  document.querySelectorAll('#langMenu [data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); langMenu(false); pick(b.dataset.l) }))
+  const shut = e => { const m = document.getElementById('langMenu'); if (m.hidden || e.target.closest('#langMenu,#bLang')) return; if (e.type === 'click') langMenu(false); e.preventDefault(); e.stopPropagation() }
+  for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) document.addEventListener(ev, shut, { capture: true, passive: false })
+}
+
 let muted = false
 try { muted = localStorage.getItem('nm_mute') === '1' } catch (e) {}
 let tutDone = false
@@ -206,7 +220,7 @@ function show(id) { for (const s of ['title', 'how', 'result', 'pause']) $(s).cl
 function applyLang() {
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
-  $('btnHow').setAttribute('aria-label', T().howBtn)
+  $('btnHow').setAttribute('aria-label', T().howBtn); langButton()
   $('btnPost').setAttribute('aria-label', T().post)
   $('howList').innerHTML = T().how.map(s => `<li>${s}</li>`).join('')
   $('howWho').innerHTML = T().who.map(([id, n, w]) => `<figure><img src="img/${id}_wind.webp?v=4" alt=""><figcaption><b>${n}</b>${w}</figcaption></figure>`).join('')
@@ -215,7 +229,7 @@ function applyLang() {
   $('bestT').textContent = best > 0 ? `${T().best} ${fmt(best)}${T().sec}` : ''
   $('hudBest').textContent = best > 0 ? `${T().best} ${fmt(best)}` : ''
 }
-$('btnLang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('nm_lang', lang) } catch (e) {} applyLang() }
+bindLangMenu(l => { lang = l; try { localStorage.setItem('nm_lang', lang) } catch (e) {} applyLang() })
 $('btnMute').onclick = () => { muted = !muted; Snd.setMute(muted); try { localStorage.setItem('nm_mute', muted ? '1' : '0') } catch (e) {} applyLang() }
 $('btnHow').onclick = () => { audioOn(); show('how') }
 $('btnOk').onclick = () => show('title')
@@ -568,7 +582,7 @@ function endRun() {
 function drawImg(g, name, x, y, h, flip) { const im = TEX[name].image, w = h * im.width / im.height; g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(im, -w / 2, -h, w, h); g.restore(); return w }
 function drawPoster(r, stamped) {
   const c = $('report'), W_ = 900, H_ = 1240; if (c.width !== W_) { c.width = W_; c.height = H_ }
-  const g = c.getContext('2d'), P = T().poster, F = '"Potta One"'
+  const g = c.getContext('2d'), P = T().poster, F = '"Potta One","Black Han Sans"'
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W_, H_)
   // 紙（色あせた手配書。角は手で破いたように）
   g.fillStyle = '#ecdcae'; g.beginPath(); const rough = [[0, 8], [220, 0], [510, 10], [900, 0], [892, 330], [900, 760], [888, 1240], [520, 1230], [240, 1240], [6, 1232], [0, 700]]; rough.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill()
@@ -583,25 +597,25 @@ function drawPoster(r, stamped) {
   drawImg(g, 'm_front', W_ / 2, by + bh - 12, 372)
   g.lineWidth = 7; g.strokeStyle = '#2b1c10'; g.strokeRect(bx, by, bw, bh)
   // 名前・罪状
-  g.fillStyle = '#2b1c10'; g.font = `600 ${lang === 'ja' ? 40 : 36}px "Klee One"`; g.fillText(`${P.name}　${P.crime}`, W_ / 2, 668)
+  g.fillStyle = '#2b1c10'; g.font = `600 ${lang === 'ja' ? 40 : 36}px "Klee One","Gaegu"`; g.fillText(`${P.name}　${P.crime}`, W_ / 2, 668)
   // 秒（主役）
   g.textAlign = 'left'; const secS = fmt(r.sec), lb = P.alive
-  g.font = `600 44px "Klee One"`; const lw = g.measureText(lb).width
+  g.font = `600 44px "Klee One","Gaegu"`; const lw = g.measureText(lb).width
   g.font = `150px ${F}`; const sw = g.measureText(secS).width
-  g.font = `600 56px "Klee One"`; const uw = g.measureText(P.sec).width
+  g.font = `600 56px "Klee One","Gaegu"`; const uw = g.measureText(P.sec).width
   const total = lw + 22 + sw + 12 + uw, x0 = (W_ - total) / 2
-  g.font = `600 44px "Klee One"`; g.fillText(lb, x0, 820)
+  g.font = `600 44px "Klee One","Gaegu"`; g.fillText(lb, x0, 820)
   g.font = `150px ${F}`; g.fillStyle = '#a81f14'; g.fillText(secS, x0 + lw + 22, 820)
-  g.font = `600 56px "Klee One"`; g.fillStyle = '#2b1c10'; g.fillText(P.sec, x0 + lw + 22 + sw + 12, 820)
+  g.font = `600 56px "Klee One","Gaegu"`; g.fillStyle = '#2b1c10'; g.fillText(P.sec, x0 + lw + 22 + sw + 12, 820)
   // 懸賞金
-  g.textAlign = 'center'; g.font = `600 ${lang === 'ja' ? 50 : 42}px "Klee One"`; g.fillText(`${P.bounty} ${r.bounty}${P.yen}`, W_ / 2, 900)
+  g.textAlign = 'center'; g.font = `600 ${lang === 'ja' ? 50 : 42}px "Klee One","Gaegu"`; g.fillText(`${P.bounty} ${r.bounty}${P.yen}`, W_ / 2, 900)
   // 討伐者（絵＋死因）
   const kid = r.killer || 'dad'
   drawImg(g, `${kid}_walk`, 190, 1188, kid === 'cat' || kid === 'pig' ? 150 : 250)
-  g.textAlign = 'left'; g.fillStyle = '#2b1c10'; g.font = `600 ${lang === 'ja' ? 36 : 30}px "Klee One"`
+  g.textAlign = 'left'; g.fillStyle = '#2b1c10'; g.font = `600 ${lang === 'ja' ? 36 : 30}px "Klee One","Gaegu"`
   const fam = FAM[kid]; g.fillText(`${P.by}: ${fam.name[lang]}`, 320, 975)
-  g.font = `600 ${lang === 'ja' ? 30 : 26}px "Klee One"`; (T().deathNote[r.death] || '').split('\n').forEach((s, i) => g.fillText(s, 320, 1032 + i * 40))
-  if (r.near > 0) { g.font = `600 ${lang === 'ja' ? 28 : 24}px "Klee One"`; g.fillStyle = '#5b4a2f'; g.fillText(`${P.near} ${r.near}${P.times}`, 320, 1150) }
+  g.font = `600 ${lang === 'ja' ? 30 : 26}px "Klee One","Gaegu"`; (T().deathNote[r.death] || '').split('\n').forEach((s, i) => g.fillText(s, 320, 1032 + i * 40))
+  if (r.near > 0) { g.font = `600 ${lang === 'ja' ? 28 : 24}px "Klee One","Gaegu"`; g.fillStyle = '#5b4a2f'; g.fillText(`${P.near} ${r.near}${P.times}`, 320, 1150) }
   // 新記録の走り書き
   if (r.record) { g.save(); g.translate(742, 262); g.rotate(0.16); g.fillStyle = '#a81f14'; g.font = `${lang === 'ja' ? 52 : 40}px ${F}`; g.textAlign = 'center'; g.fillText(P.record, 0, 0); g.restore() }
   // 判子（発表）
@@ -610,7 +624,7 @@ function drawPoster(r, stamped) {
     g.save(); g.translate(722, 1108); g.rotate(-0.2); g.scale(0.8, 0.8); g.strokeStyle = '#c0261a'; g.fillStyle = '#c0261a'; g.globalAlpha = 0.9; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 138, 0, 7); g.stroke(); g.lineWidth = 3.5; g.beginPath(); g.arc(0, 0, 122, 0, 7); g.stroke()
     g.textAlign = 'center'; g.textBaseline = 'middle'
     const parts = T().rankLines[r.rank]
-    const fs = lang === 'ja' ? (Math.max(...parts.map(s => s.length)) > 3 ? 50 : 60) : 38
+    const fs = lang === 'ja' ? (Math.max(...parts.map(s => s.length)) > 3 ? 50 : 60) : lang === 'ko' ? (Math.max(...parts.map(s => s.length)) > 3 ? 44 : 54) : 38
     g.font = `${fs}px ${F}`; parts.forEach((s, i) => g.fillText(s, 0, (i - (parts.length - 1) / 2) * (fs + 6)))
     g.restore()
   }
@@ -752,7 +766,7 @@ function threats() {
 
 // ---------------------------------------------------------------- 起動
 applyLang()
-const fontsReady = document.fonts ? Promise.race([Promise.all(['400 40px "Potta One"', '600 40px "Klee One"'].map(f => document.fonts.load(f, '指名手配夏の夜蚊逃亡秒懸賞金円討伐父母たろうじいちゃんAa0'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {}) : Promise.resolve()
+const fontsReady = document.fonts ? Promise.race([Promise.all(['400 40px "Potta One"', '600 40px "Klee One"', '400 40px "Black Han Sans"', '700 40px "Gaegu"'].map(f => document.fonts.load(f, '指名手配夏の夜蚊逃亡秒懸賞金円討伐父母たろうじいちゃんAa0지명수배여름밤모기'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {}) : Promise.resolve()
 Promise.all([loadAll(), fontsReady]).then(() => {
   room = buildRoom(scene, TEX)
   buildActors()
